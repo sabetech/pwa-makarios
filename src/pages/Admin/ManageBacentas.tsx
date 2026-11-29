@@ -181,7 +181,12 @@ const ManageBacentas: React.FC = () => {
         region.name.toLowerCase().includes(regionSearch.toLowerCase())
     );
 
+    // A bacenta's zone must be in the bacenta's region (the backend rejects
+    // anything else), so only offer the chosen region's zones.
+    const inRegion = (zone: Zone, region: Region | null) => !region || zone.region?.id === region.id;
+
     const filteredZones = zones.filter(zone =>
+        inRegion(zone, selectedRegion) &&
         zone.name.toLowerCase().includes(zoneSearch.toLowerCase())
     );
 
@@ -190,6 +195,7 @@ const ManageBacentas: React.FC = () => {
     );
 
     const filteredEditZones = zones.filter(zone =>
+        inRegion(zone, selectedEditRegion) &&
         zone.name.toLowerCase().includes(editZoneSearch.toLowerCase())
     );
 
@@ -554,6 +560,7 @@ const ManageBacentas: React.FC = () => {
                                                     className="dropdown-item"
                                                     onClick={() => {
                                                         setSelectedRegion(region);
+                                                        if (selectedZone && !inRegion(selectedZone, region)) setSelectedZone(null);
                                                         setRegionSearch('');
                                                         setShowRegionDropdown(false);
                                                     }}
@@ -783,6 +790,7 @@ const ManageBacentas: React.FC = () => {
                                                     className="dropdown-item"
                                                     onClick={() => {
                                                         setSelectedEditRegion(region);
+                                                        if (selectedEditZone && !inRegion(selectedEditZone, region)) setSelectedEditZone(null);
                                                         setEditRegionSearch('');
                                                         setShowEditRegionDropdown(false);
                                                     }}

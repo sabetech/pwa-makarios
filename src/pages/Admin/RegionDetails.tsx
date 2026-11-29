@@ -360,7 +360,9 @@ const RegionDetails: React.FC = () => {
     const filteredLeaders = leaders.filter(leader =>
         leader.name.toLowerCase().includes(leaderSearch.toLowerCase())
     );
-    const filteredZones = zones.filter(zone =>
+    // Bacentas added here belong to this region, so only its zones apply.
+    const regionZones = zones.filter(zone => zone.region?.id === Number(id));
+    const filteredZones = regionZones.filter(zone =>
         zone.name.toLowerCase().includes(zoneSearch.toLowerCase())
     );
     const filteredRegionLeaders = leaders.filter(leader =>
@@ -371,7 +373,7 @@ const RegionDetails: React.FC = () => {
     const filteredEditLeaders = leaders.filter(leader =>
         leader.name.toLowerCase().includes(editLeaderSearch.toLowerCase())
     );
-    const filteredEditZones = zones.filter(zone =>
+    const filteredEditZones = regionZones.filter(zone =>
         zone.name.toLowerCase().includes(editZoneSearch.toLowerCase())
     );
 
